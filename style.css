@@ -19,22 +19,29 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, sans-serif;
-  background: url("img/img.jpg") center / cover no-repeat fixed;
+  background: #ffffff;
   color: var(--text);
   display: flex;
   justify-content: center;
+}
+
+.bg-frame {
+  width: 100%;
+  max-width: 768px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: url("img/img.jpg") center / cover no-repeat;
   padding: 32px 16px;
 }
 
 .app {
   width: 100%;
   max-width: 480px;
+  margin: 0 auto;
 }
 
 @media (max-width: 480px) {
-  body {
-    /* fixed backgrounds cause jank/repaint bugs on mobile Safari */
-    background-attachment: scroll;
+  .bg-frame {
     padding: 20px 12px;
   }
 }
