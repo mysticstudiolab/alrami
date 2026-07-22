@@ -1,14 +1,14 @@
 :root {
-  --bg: #0f1220;
-  --panel: #1a1e33;
-  --panel-2: #232842;
-  --text: #eef0fa;
-  --sub: #9aa0c3;
-  --accent: #6c8cff;
-  --accent-2: #8f6cff;
-  --danger: #ff6c8c;
+  --bg: #150808;
+  --panel: #1c0f0f;
+  --panel-2: #2a1616;
+  --text: #fff3ee;
+  --sub: #cfa3a0;
+  --accent: #e6303f;
+  --accent-2: #ff7a3d;
+  --danger: #ff4d6d;
   --on: #4ce0b3;
-  --border: rgba(255,255,255,0.08);
+  --border: rgba(255,150,120,0.16);
   --radius: 16px;
 }
 
@@ -49,10 +49,11 @@ body {
   font-weight: 700;
   letter-spacing: 2px;
   font-variant-numeric: tabular-nums;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  background: linear-gradient(90deg, #fff3ee, var(--accent-2));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  text-shadow: 0 2px 14px rgba(0,0,0,0.55);
 }
 
 @media (max-width: 360px) {
@@ -64,8 +65,9 @@ body {
 
 .current-date {
   margin-top: 4px;
-  color: var(--sub);
+  color: var(--text);
   font-size: 0.95rem;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.55);
 }
 
 .add-alarm {
@@ -219,7 +221,7 @@ body {
   width: 46px;
   height: 26px;
   border-radius: 999px;
-  background: #3a3f5c;
+  background: #4a2f2f;
   border: none;
   position: relative;
   cursor: pointer;
@@ -260,7 +262,7 @@ body {
 }
 
 .delete-btn:hover {
-  background: rgba(255,108,140,0.15);
+  background: rgba(255,77,109,0.15);
   color: var(--danger);
 }
 
@@ -270,12 +272,21 @@ body {
   padding: 24px 0;
 }
 
+.weather-info {
+  max-width: 480px;
+  margin: 20px auto 0;
+  text-align: center;
+  color: var(--sub);
+  font-size: 0.9rem;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.55);
+}
+
 .hidden { display: none !important; }
 
 .ringing-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(10, 12, 24, 0.92);
+  background: rgba(10, 5, 5, 0.92);
   display: flex;
   align-items: center;
   justify-content: center;
