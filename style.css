@@ -17,6 +17,7 @@
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, sans-serif;
   background: url("img/img.jpg") center / cover no-repeat fixed;
   color: var(--text);
@@ -28,6 +29,14 @@ body {
 .app {
   width: 100%;
   max-width: 480px;
+}
+
+@media (max-width: 480px) {
+  body {
+    /* fixed backgrounds cause jank/repaint bugs on mobile Safari */
+    background-attachment: scroll;
+    padding: 20px 12px;
+  }
 }
 
 .clock-area {
@@ -44,6 +53,13 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+@media (max-width: 360px) {
+  .current-time {
+    font-size: 2.3rem;
+    letter-spacing: 1px;
+  }
 }
 
 .current-date {
@@ -92,6 +108,7 @@ body {
 
 .day-btn {
   flex: 1;
+  min-height: 40px;
   padding: 8px 0;
   border-radius: 8px;
   border: 1px solid var(--border);
@@ -100,6 +117,17 @@ body {
   cursor: pointer;
   font-size: 0.85rem;
   transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+@media (max-width: 360px) {
+  .days-picker {
+    gap: 3px;
+  }
+
+  .day-btn {
+    font-size: 0.75rem;
+    padding: 8px 0;
+  }
 }
 
 .day-btn.selected {
@@ -140,6 +168,17 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
+}
+
+@media (max-width: 360px) {
+  .alarm-item {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .alarm-time {
+    font-size: 1.3rem;
+  }
 }
 
 .alarm-item.disabled { opacity: 0.45; }
@@ -245,6 +284,8 @@ body {
 }
 
 .ringing-box {
+  width: 100%;
+  max-width: 360px;
   text-align: center;
   padding: 32px;
 }
@@ -295,6 +336,29 @@ body {
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
+}
+
+@media (max-width: 420px) {
+  .ringing-box {
+    padding: 24px;
+  }
+
+  .ringing-icon {
+    font-size: 3rem;
+  }
+
+  .ringing-time {
+    font-size: 2rem;
+  }
+
+  .ringing-actions {
+    flex-direction: column;
+  }
+
+  .ringing-actions button {
+    width: 100%;
+    padding: 16px 22px;
+  }
 }
 
 .snooze-btn {
