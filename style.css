@@ -18,7 +18,7 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, sans-serif;
-  background: radial-gradient(circle at top, #1b1f3b 0%, #0f1220 60%);
+  background: url("img/img.jpg") center / cover no-repeat fixed;
   color: var(--text);
   display: flex;
   justify-content: center;
