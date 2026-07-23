@@ -245,7 +245,7 @@
   renderAlarms();
 
   const weatherEl = document.getElementById('weather-info');
-  const WEATHER_URL = 'https://api.openweathermap.org/data/4.0/onecall/current?lat=37.5665&lon=126.9780&appid=8597de6948db360991c4948a6e008564';
+  const WEATHER_URL = 'https://api.openweathermap.org/data/2.5/weather?lat=37.5665&lon=126.9780&units=metric&appid=8597de6948db360991c4948a6e008564';
 
   fetch(WEATHER_URL)
     .then(res => {
@@ -253,10 +253,9 @@
       return res.json();
     })
     .then(data => {
-      const kelvin = data.data && data.data[0] ? data.data[0].temp : data.temp;
-      if (typeof kelvin !== 'number') throw new Error('기온 정보 없음');
-      const celsius = Math.round((kelvin - 273.15) * 10) / 10;
-      weatherEl.textContent = `서울 현재 기온: ${celsius}°C`;
+      const celsius = data.main && data.main.temp;
+      if (typeof celsius !== 'number') throw new Error('기온 정보 없음');
+      weatherEl.textContent = `서울 현재 기온: ${Math.round(celsius * 10) / 10}°C`;
     })
     .catch(err => {
       weatherEl.textContent = '기온 정보를 불러오지 못했습니다.';
