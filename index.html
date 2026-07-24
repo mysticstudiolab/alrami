@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>간편 알람</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="news/news.css">
 </head>
 <body>
   <div class="bg-frame">
@@ -34,6 +35,14 @@
       <p id="empty-msg" class="empty-msg">등록된 알람이 없습니다.</p>
     </section>
 
+    <section class="news-area">
+      <button id="news-btn" class="news-btn" type="button">📰 오늘의경제</button>
+      <div id="news-container" class="news-container hidden">
+        <h2 class="news-heading">오늘의경제</h2>
+        <ul id="news-list" class="news-list"></ul>
+      </div>
+    </section>
+
     <footer id="weather-info" class="weather-info">기온 정보를 불러오는 중...</footer>
   </div>
   </div>
@@ -51,5 +60,6 @@
   </div>
 
   <script src="script.js"></script>
+  <script src="news/news.js"></script>
 </body>
 </html>
