@@ -14,12 +14,19 @@
   const overlay = document.getElementById('ringing-overlay');
   const ringingLabel = document.getElementById('ringing-label');
   const ringingTime = document.getElementById('ringing-time');
+  const ringingNewsBriefing = document.getElementById('ringing-news-briefing');
   const snoozeBtn = document.getElementById('snooze-btn');
   const stopBtn = document.getElementById('stop-btn');
+  const toastContainer = document.getElementById('pre-alarm-toast-container');
+
+  const PRE_ALARM_OFFSETS_MIN = [60, 30, 15, 5];
+  const ALARM_NEWS_KEYWORD = '경제';
+  const ALARM_NEWS_COUNT = 3;
 
   let selectedDays = new Set();
   let alarms = loadAlarms();
   let firedThisMinute = new Set();
+  let firedPreAlarmThisMinute = new Set();
   let audioCtx = null;
   let ringInterval = null;
   let currentRingingAlarm = null;
@@ -51,8 +58,51 @@
     const hm = formatTimeHM(now.getHours(), now.getMinutes());
     if (now.getSeconds() === 0) {
       firedThisMinute.clear();
+      firedPreAlarmThisMinute.clear();
+      try {
+        checkPreAlarmNotifications(now);
+      } catch (e) {
+        console.error('사전 알림 기능 오류:', e);
+      }
       checkAlarms(now, hm);
     }
+  }
+
+  function checkPreAlarmNotifications(now) {
+    if (!toastContainer) return;
+
+    for (const offsetMin of PRE_ALARM_OFFSETS_MIN) {
+      const target = new Date(now.getTime() + offsetMin * 60000);
+      const targetHm = formatTimeHM(target.getHours(), target.getMinutes());
+      const targetDow = target.getDay();
+
+      for (const alarm of alarms) {
+        if (!alarm.enabled) continue;
+        if (alarm.time !== targetHm) continue;
+        if (alarm.days.length > 0 && !alarm.days.includes(targetDow)) continue;
+
+        const key = alarm.id + ':' + offsetMin;
+        if (firedPreAlarmThisMinute.has(key)) continue;
+        firedPreAlarmThisMinute.add(key);
+        showPreAlarmToast(alarm, offsetMin);
+      }
+    }
+  }
+
+  function formatOffsetLabel(offsetMin) {
+    return offsetMin >= 60 ? `${offsetMin / 60}시간` : `${offsetMin}분`;
+  }
+
+  function showPreAlarmToast(alarm, offsetMin) {
+    const toast = document.createElement('div');
+    toast.className = 'pre-alarm-toast';
+    toast.textContent = `${formatOffsetLabel(offsetMin)} 후 "${alarm.label || '알람'}"(${alarm.time})이 울립니다`;
+    toastContainer.appendChild(toast);
+
+    setTimeout(() => {
+      toast.classList.add('hide');
+      toast.addEventListener('animationend', () => toast.remove(), { once: true });
+    }, 5000);
   }
 
   function checkAlarms(now, hm) {
@@ -81,6 +131,23 @@
       saveAlarms();
       renderAlarms();
     }
+
+    loadAlarmNewsBriefing();
+  }
+
+  function loadAlarmNewsBriefing() {
+    if (!window.newsFeature) return;
+
+    Promise.resolve()
+      .then(() => window.newsFeature.fetchRecentNews(ALARM_NEWS_KEYWORD, ALARM_NEWS_COUNT))
+      .then(items => {
+        window.newsFeature.renderNewsBriefing(items);
+        const text = window.newsFeature.buildBriefingText(items);
+        window.newsFeature.speakBriefing(text);
+      })
+      .catch(e => {
+        console.error('뉴스 브리핑 로드 실패:', e);
+      });
   }
 
   function startSound() {
@@ -118,6 +185,14 @@
   function closeOverlay() {
     overlay.classList.add('hidden');
     stopSound();
+
+    try {
+      if (window.newsFeature) window.newsFeature.stopBriefing();
+    } catch (e) {
+      console.error('뉴스 브리핑 정지 실패:', e);
+    }
+    if (ringingNewsBriefing) ringingNewsBriefing.classList.add('hidden');
+
     currentRingingAlarm = null;
   }
 
